@@ -10,7 +10,7 @@
 | # | 验收标准（需求原句） | 交付物（路径） | 实测证据（2026-12-26） |
 |:--|:--|:--|:--|
 | 1 | 1. 交付一套「休闲小品·可运行游戏工程」材料并附结构/格式说明。 | `src/`（8 文件）、`assets/`（2 件自建 SVG）、`git.log`、`DESIGN.md`、`README.md`「目录结构 + 格式说明」 | `bash run.sh` exit 0 + 末行 `RESULT: PASS` |
-| 2 | 2. 工程能运行 / 轨迹三要素可对齐 / 评审可定位到版本场景（按类别取用）。 | `src/core/logic.mjs`（纯函数）、`src/core/rng.mjs`（状态化 PRNG）、`git.log`（7 个提交）、`tests/logic.test.mjs` 第 12–13 条 | 同 seed 900 帧快照 sha256 相同；浏览器与 Node 同为 `3f00e4286cfe…bd07d`；`js_errors: []` |
+| 2 | 2. 工程能运行 / 轨迹三要素可对齐 / 评审可定位到版本场景（按类别取用）。 | `src/core/logic.mjs`（纯函数）、`src/core/rng.mjs`（状态化 PRNG）、`git.log`（`git log --stat` 全量导出）、`tests/logic.test.mjs` 第 12–13 条 | 同 seed 900 帧快照 sha256 相同；浏览器与 Node 同为 `3f00e4286cfe…bd07d`；`js_errors: []` |
 | 3 | 3. 写明可供量。 | `DELIVERY.md` §四 可供量 | 现货 1 套（3 关 / 15 条用例 / 6 种子对局）+ 72h 可扩 3 套 |
 | 4 | 4. 附来源与授权说明。 | `PROVENANCE.md`（逐件 sha256）、`LICENSE`（ClawHunt Data & Code License v1.0） | 全原创、无第三方素材与真实数据；许可明确含 AI 训练评测与改写加工 |
 

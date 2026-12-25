@@ -19,7 +19,7 @@ python3 -m http.server 8099          # 然后打开 http://127.0.0.1:8099/src/ga
 | 验收标准（原句） | 交付物/用例 | 实测输出（2026-12-26） | 复现命令 |
 |:--|:--|:--|:--|
 | 1. 交付一套「休闲小品·可运行游戏工程」材料并附结构/格式说明。 | `src/`、`assets/`、`git.log`、`DESIGN.md`、本 README「目录结构」+ `DELIVERY.md` 格式说明 | `bash run.sh` exit 0，末行 `RESULT: PASS` | `bash run.sh` |
-| 2. 工程能运行 / 轨迹三要素可对齐 / 评审可定位到版本场景（按类别取用）。 | `src/core/logic.mjs` 纯函数、`src/core/rng.mjs` 状态化 PRNG、`git.log` 7 个提交、`tests/logic.test.mjs` 第 12–13 条 | 同 seed 900 帧快照 sha256 一致；浏览器与 Node 同为 `3f00e428…bd07d`；页面无 JS 报错 | `node tools/trace.mjs 11 900` / `python3 tools/browser_smoke.py 11 900` |
+| 2. 工程能运行 / 轨迹三要素可对齐 / 评审可定位到版本场景（按类别取用）。 | `src/core/logic.mjs` 纯函数、`src/core/rng.mjs` 状态化 PRNG、`git.log`（`git log --stat` 全量导出）、`tests/logic.test.mjs` 第 12–13 条 | 同 seed 900 帧快照 sha256 一致；浏览器与 Node 同为 `3f00e428…bd07d`；页面无 JS 报错 | `node tools/trace.mjs 11 900` / `python3 tools/browser_smoke.py 11 900` |
 | 3. 写明可供量。 | `DELIVERY.md` §四 可供量 | 现货 1 套完整工程（3 关 / 15 条用例 / 6 个种子对局）；同类 72h 可再交 3 套 | 见 `DELIVERY.md` |
 | 4. 附来源与授权说明。 | `PROVENANCE.md`（逐件 sha256 25 件）、`LICENSE` | 代码/素材/文档全原创，无第三方素材与真实数据；许可明确允许 AI 训练评测与改写加工 | `python3 tools/make_provenance.py` |
 
