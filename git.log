@@ -1,3 +1,34 @@
+commit 3c3089c22157fef083ece2905fa6d59c3b008300
+Author: jack-chen-08 <jack-chen-08@users.noreply.github.com>
+Date:   2026-12-26 00:11:21 +0800
+
+    docs: 版本号表述改为不写死提交数（git.log 每次导出刷新）
+
+ DELIVERY.md | 2 +-
+ README.md   | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+commit 3de8c3d2caf9be97a98bdc02ba7586dd9151f8f2
+Author: jack-chen-08 <jack-chen-08@users.noreply.github.com>
+Date:   2026-12-26 00:11:12 +0800
+
+    docs: 验收标准改引需求原句 + README 补格式说明（快照字段/命名/运行方式）
+
+ DELIVERY.md   | 11 +++++------
+ PROVENANCE.md |  4 ++--
+ README.md     | 34 ++++++++++++++++++++++++++++------
+ 3 files changed, 35 insertions(+), 14 deletions(-)
+
+commit 18ea1221973860028dcee407a739466e698607d7
+Author: jack-chen-08 <jack-chen-08@users.noreply.github.com>
+Date:   2026-12-26 00:06:36 +0800
+
+    chore: 导出 git.log（版本历史）+ 刷新 sha256 清单
+
+ PROVENANCE.md |  5 ++--
+ git.log       | 80 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 83 insertions(+), 2 deletions(-)
+
 commit 51f4e3d8904fe253421ef65e1c279721c434398a
 Author: jack-chen-08 <jack-chen-08@users.noreply.github.com>
 Date:   2026-12-26 00:06:33 +0800

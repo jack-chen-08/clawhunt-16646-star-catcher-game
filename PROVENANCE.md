@@ -26,15 +26,15 @@
 | 文件 | 字节 | sha256 |
 |:--|--:|:--|
 | `CHANGELOG.md` | 2220 | `33007546c2b4d4bc7038f6524ed9276776f008ecbf05eed0f8af5802ee70d047` |
-| `DELIVERY.md` | 3841 | `d3b9f82ce29ea9c6943ca5579ecf2590b514a67feadfd61f684d7b21e9bd8195` |
+| `DELIVERY.md` | 3859 | `e9f4d42e721ab59ea4805acbd99deb975146ebd7f1df4fdb7e19b61de6325f09` |
 | `DESIGN.md` | 4645 | `89e748e83897f01f929456ba2226f1ce9ea351d6ed148bcf37d35ccd5f702be8` |
 | `LICENSE` | 1379 | `d60f545bcb1907a430b7dc32a29334ea2f08bbabbfc0961439ee730151c11d12` |
-| `README.md` | 6123 | `973044df4705677c14ada585d3e5f9d532744367ed1307726edc2fd29a6f88c1` |
+| `README.md` | 6146 | `d4b9dab9beda0faccabe7a4665249f2f45d15225fa012da73b7d005b0d44e6ce` |
 | `assets/background.svg` | 10154 | `b9cbf3be90f18c2877ca2da7e5e211ae2a7a63803c9a3c636a5229e896e13007` |
 | `assets/favicon.svg` | 243 | `eed5922f5b932239f58f6fb35d04e110f34af408440df28d2b6a9017ad624a42` |
 | `evidence/browser_smoke.json` | 447 | `027ffa57f19aed3f7bb806bcc585be5f9808ef04d53abd53c94f7bd71fc98403` |
 | `evidence/browser_smoke_11.png` | 15855 | `06390c8cb0e502f880e997d98de28df85d272737f1fbb3f437ab8ecd78607992` |
-| `git.log` | 3312 | `43c7efb1b3de6d3fbc4b9e6b5820cb2fd5a6c854ecfe4eb96f74343346adf097` |
+| `git.log` | 4412 | `e181b6d124d8b4d3a25a127b477a9ef5cb30b318b475caedeef604e3849242eb` |
 | `package.json` | 352 | `d426b8f454e057b33ed6d2000c2b418556fe5797a7097c27b923a2817e2b751a` |
 | `run.sh` | 780 | `b79e2aa51b2260993bed64586014af4f760df7874871f2f2561b318dd7a8a14f` |
 | `src/core/bot.mjs` | 1703 | `6fd650283781b8a1e636997fc36a3b933be373aad87bc0bfd9f0865da6e126a3` |
