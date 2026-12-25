@@ -26,10 +26,10 @@
 | 文件 | 字节 | sha256 |
 |:--|--:|:--|
 | `CHANGELOG.md` | 2220 | `33007546c2b4d4bc7038f6524ed9276776f008ecbf05eed0f8af5802ee70d047` |
-| `DELIVERY.md` | 3941 | `d7f3ff273710d3be8ebb98187b4a535184f99050335299f21d19d80dce4bdd9e` |
+| `DELIVERY.md` | 3841 | `d3b9f82ce29ea9c6943ca5579ecf2590b514a67feadfd61f684d7b21e9bd8195` |
 | `DESIGN.md` | 4645 | `89e748e83897f01f929456ba2226f1ce9ea351d6ed148bcf37d35ccd5f702be8` |
 | `LICENSE` | 1379 | `d60f545bcb1907a430b7dc32a29334ea2f08bbabbfc0961439ee730151c11d12` |
-| `README.md` | 4545 | `04d7775f953de5cf00486ae1426ab5f1ffb94bd287b559248893f53d25f35853` |
+| `README.md` | 6123 | `973044df4705677c14ada585d3e5f9d532744367ed1307726edc2fd29a6f88c1` |
 | `assets/background.svg` | 10154 | `b9cbf3be90f18c2877ca2da7e5e211ae2a7a63803c9a3c636a5229e896e13007` |
 | `assets/favicon.svg` | 243 | `eed5922f5b932239f58f6fb35d04e110f34af408440df28d2b6a9017ad624a42` |
 | `evidence/browser_smoke.json` | 447 | `027ffa57f19aed3f7bb806bcc585be5f9808ef04d53abd53c94f7bd71fc98403` |

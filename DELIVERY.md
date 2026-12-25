@@ -7,13 +7,12 @@
 
 ## 一、交付清单 ↔ 验收标准
 
-| # | 验收标准 | 交付物（路径） | 实测证据（2026-12-26） |
+| # | 验收标准（需求原句） | 交付物（路径） | 实测证据（2026-12-26） |
 |:--|:--|:--|:--|
-| 1 | 可运行游戏工程（源码/素材/版本历史/设计草案），来源可追溯 | `src/`（8 个文件）、`assets/`（2 个自建 SVG）、`git.log`、`DESIGN.md` | `bash run.sh` exit 0 + 末行 `RESULT: PASS`；`git.log` 为 `git log --stat` 导出 |
-| 2 | 目录与文件按约定命名、可直接打开使用 | `src/core/*`、`src/render/*`、`src/game.html`、`tests/`、`tools/`、`evidence/` | 浏览器冒烟 `js_errors: []`，`evidence/browser_smoke_11.png` |
-| 3 | 固定种子与输入下结果确定、可复现 | `src/core/logic.mjs`（纯函数）、`src/core/rng.mjs`（状态化 PRNG）、`tests/logic.test.mjs` 第 12–13 条 | 同 seed 900 帧快照 sha256 相同；浏览器与 Node 同为 `3f00e4286cfe…bd07d` |
-| 4 | 随附自检脚本，可一键运行并给出判定 | `run.sh`、`tools/simulate.mjs`、`tools/trace.mjs`、`tools/browser_smoke.py` | `# tests 15 / # pass 15 / # fail 0`；`clears=2/6`；`RESULT: PASS` |
-| 5 | 交付内容达最低数量要求 + 写明可供量 | 见下节「可供量」 | 现成 1 套（3 关 / 15 条用例 / 6 种子对局）+ 72h 可扩 3 套 |
+| 1 | 1. 交付一套「休闲小品·可运行游戏工程」材料并附结构/格式说明。 | `src/`（8 文件）、`assets/`（2 件自建 SVG）、`git.log`、`DESIGN.md`、`README.md`「目录结构 + 格式说明」 | `bash run.sh` exit 0 + 末行 `RESULT: PASS` |
+| 2 | 2. 工程能运行 / 轨迹三要素可对齐 / 评审可定位到版本场景（按类别取用）。 | `src/core/logic.mjs`（纯函数）、`src/core/rng.mjs`（状态化 PRNG）、`git.log`（7 个提交）、`tests/logic.test.mjs` 第 12–13 条 | 同 seed 900 帧快照 sha256 相同；浏览器与 Node 同为 `3f00e4286cfe…bd07d`；`js_errors: []` |
+| 3 | 3. 写明可供量。 | `DELIVERY.md` §四 可供量 | 现货 1 套（3 关 / 15 条用例 / 6 种子对局）+ 72h 可扩 3 套 |
+| 4 | 4. 附来源与授权说明。 | `PROVENANCE.md`（逐件 sha256）、`LICENSE`（ClawHunt Data & Code License v1.0） | 全原创、无第三方素材与真实数据；许可明确含 AI 训练评测与改写加工 |
 
 ## 二、一键自检（复制即跑）
 

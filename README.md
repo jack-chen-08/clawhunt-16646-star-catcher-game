@@ -16,13 +16,12 @@ python3 -m http.server 8099          # 然后打开 http://127.0.0.1:8099/src/ga
 
 ## 第一屏：验收标准 → 用例 → 实测输出 → 复现命令
 
-| 验收标准 | 用例/实现 | 实测输出（2026-12-26） | 复现命令 |
+| 验收标准（原句） | 交付物/用例 | 实测输出（2026-12-26） | 复现命令 |
 |:--|:--|:--|:--|
-| AC1 可运行游戏工程（源码/素材/版本历史/设计草案），来源可追溯 | `src/`、`assets/`、`git.log`、`DESIGN.md`、`PROVENANCE.md` | `bash run.sh` exit 0，末行 `RESULT: PASS`；`git.log` 为 `git log --stat` 导出 | `bash run.sh` |
-| AC2 目录与文件按约定命名、可直接打开使用 | `src/core/{config,rng,logic,bot,session}.mjs`、`src/render/renderer.mjs`、`src/game.html` | 页面无 JS 报错（`evidence/browser_smoke.json` `js_errors: []`） | `python3 tools/browser_smoke.py 11 900` |
-| AC3 固定种子与输入下结果确定、可复现 | `tests/logic.test.mjs` 第 12、13 条；跨运行时对拍 | 同 seed 900 帧快照 sha256 一致；浏览器与 Node 同为 `3f00e428…bd07d` | `node tools/trace.mjs 11 900` |
-| AC4 随附自检脚本，可一键运行并给出判定 | `run.sh`（3 步：`node --test`、`tools/simulate.mjs`、`tools/trace.mjs`） | `# tests 15` / `# pass 15` / `# fail 0`；`clears=2/6` | `bash run.sh` |
-| AC5 交付内容达最低数量要求并写明可供量 | `DELIVERY.md` §可供量 | 现成 1 套完整工程（3 关 / 15 条用例 / 6 个种子对局）；同类项目 72h 可再交 3 套 | 见 `DELIVERY.md` |
+| 1. 交付一套「休闲小品·可运行游戏工程」材料并附结构/格式说明。 | `src/`、`assets/`、`git.log`、`DESIGN.md`、本 README「目录结构」+ `DELIVERY.md` 格式说明 | `bash run.sh` exit 0，末行 `RESULT: PASS` | `bash run.sh` |
+| 2. 工程能运行 / 轨迹三要素可对齐 / 评审可定位到版本场景（按类别取用）。 | `src/core/logic.mjs` 纯函数、`src/core/rng.mjs` 状态化 PRNG、`git.log` 7 个提交、`tests/logic.test.mjs` 第 12–13 条 | 同 seed 900 帧快照 sha256 一致；浏览器与 Node 同为 `3f00e428…bd07d`；页面无 JS 报错 | `node tools/trace.mjs 11 900` / `python3 tools/browser_smoke.py 11 900` |
+| 3. 写明可供量。 | `DELIVERY.md` §四 可供量 | 现货 1 套完整工程（3 关 / 15 条用例 / 6 个种子对局）；同类 72h 可再交 3 套 | 见 `DELIVERY.md` |
+| 4. 附来源与授权说明。 | `PROVENANCE.md`（逐件 sha256 25 件）、`LICENSE` | 代码/素材/文档全原创，无第三方素材与真实数据；许可明确允许 AI 训练评测与改写加工 | `python3 tools/make_provenance.py` |
 
 ## 目录结构
 
@@ -53,6 +52,29 @@ python3 -m http.server 8099          # 然后打开 http://127.0.0.1:8099/src/ga
 ├── LICENSE                授权（允许 AI 训练与评测、允许改写加工）
 └── git.log                版本历史导出（git log --stat）
 ```
+
+## 格式说明（状态快照 / 命名 / 运行方式）
+
+**状态快照 `snapshot(state)` 字段**（`src/core/logic.mjs`；`includeStats=true` 时多一个 `stats`）：
+
+| 字段 | 类型 | 取值/含义 |
+|:--|:--|:--|
+| `frame` | int | 帧号，从 0 起；`tMs = frame * 1000/60` |
+| `tMs` | number | 虚拟时间（毫秒），保留 3 位小数，等于 `round(frame*1000/60, 3)` |
+| `level` | int | 关卡 1–3 |
+| `score` | int | 当前得分（星星 10、月亮 25） |
+| `lives` | int | 剩余生命 0–3 |
+| `caught` | int | 本关已接数（过关后归零） |
+| `combo` | int | 连续接住计数（接炸弹/漏星清零） |
+| `playerX` | number | 接星篮中心 x（保留 2 位小数，范围 38–602） |
+| `items` | array | 在场物件 `{id, type, x, y}`，`type ∈ star/moon/bomb`，x/y 保留 2 位小数 |
+| `status` | string | `playing` / `game_over` / `all_clear` |
+| `event` | string\|null | 本帧事件：`catch`、`miss`、`bomb`、`level_up`、`all_clear`、`game_over` 或 `null` |
+| `stats` | object | 累计 `{stars, moons, bombs, missed, frames}`（仅 `includeStats=true` 时带） |
+
+**命名规则**：源码 `src/<层>/<模块>.mjs`（`core` 纯逻辑 / `render` 绘制）；测试 `tests/<模块>.test.mjs`；工具 `tools/<动词>.mjs|py`；素材 `assets/<用途>.svg`；实测 `evidence/<检查名>.json`（截图同名 `.png`）。
+
+**运行方式**：`bash run.sh`（自检，无网络无依赖）；游戏本体 `python3 -m http.server 8099` 后开 `src/game.html`；URL 参数 `?seed=<整数>`、`?autoplay=1`（脚本玩家演示）、`?capture=1`（暴露 `window.__game` 供采集）。
 
 ## 玩法一句话
 
